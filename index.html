@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM — GRC Jour n°1 | TMK Performances</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#eef7f2;padding:1.5rem;min-height:100vh}
+.page{max-width:820px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.logo-row{display:flex;align-items:center;gap:8px}
+.dot1{width:10px;height:10px;border-radius:50%;background:#7a3b8c}
+.dot2{width:10px;height:10px;border-radius:50%;background:#4a9a72}
+.brand{font-size:12px;font-weight:500;color:#7a3b8c}
+.header-tag{background:white;border:0.5px solid #c8dfd2;border-radius:20px;padding:3px 12px;font-size:12px;color:#5a7a6a}
+
+.intro{background:white;border-radius:14px;border:0.5px solid #c8dfd2;padding:1.25rem 1.5rem;margin-bottom:1.5rem}
+.intro-title{font-size:15px;font-weight:500;color:#2c2c2a;margin-bottom:6px}
+.intro-text{font-size:13px;color:#555;line-height:1.6;margin-bottom:10px}
+.intro-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rule{background:#f4faf7;border:0.5px solid #c8dfd2;border-radius:8px;padding:8px 10px;font-size:12px;color:#2c2c2a;line-height:1.5}
+.rule-title{font-weight:500;margin-bottom:3px}
+.rule-title.g{color:#2c7a50}
+.rule-title.p{color:#7a3b8c}
+.rule-title.r{color:#8b1a1a}
+.note-purple{background:#ede9fe;border-radius:8px;padding:8px 12px;font-size:12px;color:#6c3bb5;display:flex;align-items:flex-start;gap:6px;line-height:1.5;margin-top:10px}
+
+.progress-wrap{background:white;border-radius:12px;border:0.5px solid #c8dfd2;padding:10px 14px;margin-bottom:1.25rem;display:flex;align-items:center;gap:14px}
+.prog-label{font-size:12px;color:#5a7a6a;white-space:nowrap}
+.prog-track{flex:1;background:#e0ede8;border-radius:4px;height:6px}
+.prog-fill{background:#4a9a72;height:6px;border-radius:4px;transition:width .4s;width:0%}
+.prog-count{font-size:12px;font-weight:500;color:#2c7a50;white-space:nowrap}
+
+.section-header{display:flex;align-items:center;gap:10px;margin:1.5rem 0 0.75rem}
+.section-badge{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.sb-green{background:#e8f4ee;color:#2c7a50}
+.sb-purple{background:#ede9fe;color:#6c3bb5}
+.sb-amber{background:#fff4e0;color:#7a5a00}
+.section-title{font-size:14px;font-weight:500;color:#2c2c2a}
+
+.q-card{background:white;border-radius:12px;border:0.5px solid #c8dfd2;padding:1rem 1.25rem;margin-bottom:10px;transition:border-color .2s}
+.q-card.answered{border-color:#b8d8c8}
+.q-card.locked{opacity:.85}
+.q-num{font-size:11px;font-weight:500;color:#aaa;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.q-text{font-size:13.5px;font-weight:500;color:#1a1a1a;line-height:1.55;margin-bottom:12px}
+.options{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:8px;border:1px solid #e0ede8;cursor:pointer;transition:all .15s;user-select:none;font-size:13px;color:#2c2c2a;line-height:1.5}
+.opt:hover{background:#f4faf7;border-color:#4a9a72}
+.opt.selected{background:#e8f4ee;border-color:#4a9a72;color:#2c7a50;font-weight:500}
+.opt.correct{background:#e8f4ee;border-color:#4a9a72;color:#2c7a50}
+.opt.wrong{background:#fde8e8;border-color:#d9534f;color:#8b1a1a;text-decoration:line-through}
+.opt.missed{background:#fff8e0;border-color:#e8d898;color:#7a5a00}
+.opt-radio{width:16px;height:16px;border-radius:50%;border:2px solid #c8dfd2;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.opt.selected .opt-radio,.opt.correct .opt-radio{border-color:#4a9a72;background:#4a9a72}
+.opt.wrong .opt-radio{border-color:#d9534f;background:#d9534f}
+.opt.missed .opt-radio{border-color:#e6a817;background:#e6a817}
+.opt-radio-dot{width:6px;height:6px;border-radius:50%;background:white}
+.multi-check{width:14px;height:14px;border-radius:3px;border:2px solid #c8dfd2;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.opt.selected .multi-check,.opt.correct .multi-check{border-color:#4a9a72;background:#4a9a72}
+.opt.wrong .multi-check{border-color:#d9534f;background:#d9534f}
+.opt.missed .multi-check{border-color:#e6a817;background:#e6a817}
+.feedback{font-size:12.5px;border-radius:8px;padding:8px 12px;margin-top:8px;line-height:1.55;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:#e8f4ee;color:#2c7a50;border:0.5px solid #b8d8c8}
+.feedback.ko{background:#fde8e8;color:#8b1a1a;border:0.5px solid #f5b8b8}
+.feedback.partial{background:#fff8e0;color:#7a5a00;border:0.5px solid #e8d898}
+.multi-hint{font-size:11px;color:#aaa;font-style:italic;margin-bottom:8px}
+
+.bottom-bar{background:white;border-radius:14px;border:0.5px solid #c8dfd2;padding:1.25rem 1.5rem;margin-top:1.5rem}
+.submit-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.submit-info{font-size:13px;color:#5a7a6a}
+.btn-submit{background:#4a9a72;color:white;border:none;border-radius:8px;padding:9px 24px;font-size:14px;font-weight:500;cursor:pointer;transition:opacity .2s,background .2s}
+.btn-submit:hover:not(:disabled){background:#3d8562}
+.btn-submit:disabled{opacity:.4;cursor:not-allowed}
+
+.result-panel{background:white;border-radius:14px;border:0.5px solid #c8b8e8;padding:1.5rem;margin-top:1.25rem;display:none}
+.result-panel.show{display:block}
+.score-band{border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:16px;margin-bottom:1.25rem}
+.score-band.excellent{background:#e8f4ee;border:0.5px solid #b8d8c8}
+.score-band.bien{background:#fff8e0;border:0.5px solid #e8d898}
+.score-band.insuffisant{background:#fde8e8;border:0.5px solid #f5b8b8}
+.score-circle{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:500;flex-shrink:0;color:white}
+.score-circle.excellent{background:#4a9a72}
+.score-circle.bien{background:#e6a817}
+.score-circle.insuffisant{background:#d9534f}
+.score-title{font-size:15px;font-weight:500;color:#2c2c2a}
+.score-sub{font-size:12px;color:#5a7a6a;margin-top:3px}
+.note-important{background:#ede9fe;border-radius:10px;padding:10px 14px;margin-bottom:1.25rem;font-size:12px;color:#6c3bb5;display:flex;align-items:flex-start;gap:7px;line-height:1.55}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn-pdf{background:#2c7a50;color:white;border:none;border-radius:8px;padding:8px 20px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:7px}
+.btn-pdf:hover:not(:disabled){background:#245f40}
+.btn-pdf:disabled{background:#aaa;cursor:not-allowed}
+
+@media(max-width:560px){.intro-rules{grid-template-columns:1fr}.submit-row{flex-direction:column;align-items:stretch}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="top">
+  <div class="logo-row"><div class="dot1"></div><div class="dot2"></div><span class="brand">TMK Performances</span></div>
+  <span class="header-tag">QCM — GRC Jour n°1</span>
+</div>
+
+<div class="intro">
+  <div class="intro-title">Questionnaire de vérification des acquis — Jour n°1</div>
+  <div class="intro-text">Ce QCM couvre l'ensemble des notions vues en Jour n°1 : la GRC, les outils de la relation client, la structure de l'appel entrant et les compétences comportementales attendues.</div>
+  <div class="intro-rules">
+    <div class="rule"><div class="rule-title g">1 seul essai</div>Une fois validé, vos réponses sont définitives. Lisez chaque question attentivement avant de répondre.</div>
+    <div class="rule"><div class="rule-title p">Types de questions</div>Questions à choix unique (une seule bonne réponse) et à choix multiple (plusieurs réponses possibles — indiqué).</div>
+    <div class="rule"><div class="rule-title r">Téléchargement</div>À la fin, téléchargez votre bilan pour le transmettre à votre formateur.</div>
+  </div>
+  <div class="note-purple">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="8" cy="8" r="7" stroke="#7a3b8c" stroke-width="1.3"/><path d="M8 7v5" stroke="#7a3b8c" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r="1" fill="#7a3b8c"/></svg>
+    Le copier-coller est désactivé. Ce questionnaire est noté sur <strong style="color:#7a3b8c">4 points</strong>, en complément de la simulation notée sur 12.
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <span class="prog-label">Progression</span>
+  <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+  <span class="prog-count" id="prog-count">0 / 20 répondues</span>
+</div>
+
+<div id="qcm-container"></div>
+
+<div class="bottom-bar">
+  <div class="submit-row">
+    <div class="submit-info" id="submit-info">Répondez à toutes les questions pour valider le questionnaire.</div>
+    <button class="btn-submit" id="btn-submit" disabled onclick="submitQCM()">Valider le questionnaire</button>
+  </div>
+</div>
+
+<div class="result-panel" id="result-panel"></div>
+
+</div>
+
+<script>
+const questions = [
+
+  // ── BLOC 1 : La GRC ──
+  {section:'La GRC — qu\'est-ce que c\'est ?', sectionBadge:'sb-green', q:'Que signifie l\'acronyme GRC ?', type:'single',
+   opts:['Gestion de la Relation Commerciale','Gestion de la Relation Client','Guide de Réponse au Client','Gestion des Réclamations Client'],
+   answer:[1], explain:'GRC signifie Gestion de la Relation Client. C\'est l\'ensemble des pratiques visant à gérer et optimiser la relation avec les clients.'},
+
+  {section:null, q:'Parmi les éléments suivants, lesquels font partie du rôle du conseiller relation client ? (plusieurs réponses)', type:'multi',
+   opts:['L\'accueil','La programmation informatique','Les conseils','La relation commerciale','Le support technique'],
+   answer:[0,2,3,4], explain:'Le conseiller RC assure l\'accueil, les conseils, la relation commerciale et le support technique. La programmation informatique n\'en fait pas partie.'},
+
+  {section:null, q:'La fidélisation du client commence par :', type:'single',
+   opts:['La vente additionnelle','L\'accueil','Le traitement des réclamations','L\'offre commerciale'],
+   answer:[1], explain:'La fidélisation passe par vous et commence par l\'accueil — c\'est la première impression que le client aura de l\'entreprise.'},
+
+  {section:null, q:'Parmi les points suivants, lesquels caractérisent une situation d\'accueil professionnelle ? (plusieurs réponses)', type:'multi',
+   opts:['La compétence','La disponibilité','L\'implication','La rapidité à raccrocher','La conformité à l\'image de l\'entreprise'],
+   answer:[0,1,2,4], explain:'Une situation d\'accueil professionnelle repose sur la compétence, la disponibilité, l\'implication et la conformité. Raccrocher rapidement n\'est pas un critère de qualité.'},
+
+  {section:null, q:'Pour véhiculer une image positive et professionnelle, le conseiller doit :', type:'single',
+   opts:['Parler vite pour être efficace','Sourire, être disponible et à l\'écoute','Éviter de proposer des solutions pour ne pas s\'engager','Utiliser un maximum de termes techniques'],
+   answer:[1], explain:'Véhiculer une image positive passe par le sourire, la disponibilité, la qualité du service et l\'écoute — des qualités humaines avant tout.'},
+
+  // ── BLOC 2 : Les outils de la RC ──
+  {section:'Les outils de la RC', sectionBadge:'sb-purple', q:'Que signifie l\'acronyme DIVA ?', type:'single',
+   opts:['Discours, Implication, Voix, Assertivité','Débit, Intonation, Volume, Articulation','Dynamisme, Impact, Voix, Attitude','Dialogue, Intonation, Vigueur, Assertivité'],
+   answer:[1], explain:'DIVA = Débit de paroles, Intonation, Volume, Articulation. Ce sont les 4 leviers de la voix en relation client téléphonique.'},
+
+  {section:null, q:'Pourquoi le sourire est-il important au téléphone ?', type:'single',
+   opts:['Il n\'a aucun impact au téléphone car invisible','Il s\'entend dans la voix et améliore le débit, l\'articulation et la tonalité','Il permet de parler plus vite','Il remplace la politesse'],
+   answer:[1], explain:'Le sourire s\'entend au téléphone — il rend la voix plus agréable, le débit plus détendu et l\'élocution plus claire. C\'est de la communication non verbale.'},
+
+  {section:null, q:'Les 5P correspondent à :', type:'single',
+   opts:['Précis, Présent, Positif, Personnalisé, Professionnel','Patient, Poli, Positif, Précis, Performant','Précis, Proactif, Positif, Pondéré, Professionnel','Présent, Persuasif, Positif, Précis, Pratique'],
+   answer:[0], explain:'Les 5P = Précis, Présent, Positif, Personnalisé, Professionnel. Ils définissent les qualités du message en relation client.'},
+
+  {section:null, q:'Les 5C correspondent à :', type:'single',
+   opts:['Chaleureux, Clair, Concis, Complet, Cohérent','Court, Concret, Concis, Complet, Cohérent','Calme, Clair, Concret, Complet, Chaleureux','Court, Clair, Chaleureux, Complet, Cohérent'],
+   answer:[1], explain:'Les 5C = Court, Concret, Concis, Complet, Cohérent. Ils définissent la structure d\'un message efficace.'},
+
+  {section:null, q:'L\'équation du succès en relation client est :', type:'single',
+   opts:['DIVA + 5P = succès','5P + 5C = succès','DIVA + 5P + 5C = succès','DIVA seul = succès'],
+   answer:[2], explain:'L\'équation du succès = DIVA (voix) + 5P (qualité du message) + 5C (structure du message). Ces trois éléments combinés garantissent une communication efficace.'},
+
+  // ── BLOC 3 : Empathie, écoute, reformulation ──
+  {section:'Empathie, écoute active & reformulation', sectionBadge:'sb-amber', q:'Quelle est la bonne définition de l\'empathie ?', type:'single',
+   opts:['Ressentir les mêmes émotions que le client','Se plier au point de vue du client','La faculté de se mettre à la place d\'autrui pour percevoir ce qu\'il ressent','Adhérer aux idées de son interlocuteur'],
+   answer:[2], explain:'L\'empathie est la faculté intuitive de se mettre à la place d\'autrui et de percevoir ce qu\'il ressent — sans pour autant partager ses émotions ni adhérer à ses idées. Empathie ≠ Sympathie.'},
+
+  {section:null, q:'Empathie et sympathie, c\'est la même chose.', type:'single',
+   opts:['Vrai','Faux'],
+   answer:[1], explain:'Faux. L\'empathie consiste à comprendre ce que ressent l\'autre sans le vivre soi-même. La sympathie implique de partager les émotions de l\'autre. Ce sont deux postures très différentes.'},
+
+  {section:null, q:'Quelles sont les 4 postures d\'écoute en relation client ? (plusieurs réponses)', type:'multi',
+   opts:['Pratiquer l\'empathie','Reformuler','Interrompre le client pour aller plus vite','Laisser l\'autre trouver sa solution','Refléter ses sentiments'],
+   answer:[0,1,3,4], explain:'Les 4 postures d\'écoute sont : pratiquer l\'empathie, reformuler, laisser l\'autre trouver sa solution, refléter ses sentiments. Interrompre le client est une posture à éviter.'},
+
+  {section:null, q:'Parmi les comportements suivants, lesquels font partie de l\'écoute active ? (plusieurs réponses)', type:'multi',
+   opts:['Ne pas avoir d\'idées préconçues','Interrompre pour compléter','Se montrer bienveillant','Donner des signes d\'intérêt','Savoir faire silence'],
+   answer:[0,2,3,4], explain:'L\'écoute active comprend : pas d\'idées préconçues, bienveillance, signes d\'intérêt, silence actif, ne pas interrompre, reformuler. Interrompre est contraire à l\'écoute active.'},
+
+  {section:null, q:'La reformulation écho consiste à :', type:'single',
+   opts:['Faire une synthèse de l\'idée conductrice','Reprendre les propos avec les mêmes mots ou des mots similaires','Poser des questions ouvertes','Résumer en une phrase ce que le client a dit'],
+   answer:[1], explain:'La reformulation écho reprend les propos du client avec les mêmes mots ou similaires. La reformulation résumée, elle, fait une synthèse de l\'idée conductrice.'},
+
+  // ── BLOC 4 : Langage positif & assertivité ──
+  {section:'Langage positif & assertivité', sectionBadge:'sb-green', q:'Quelle formulation est la plus adaptée en langage positif ?', type:'single',
+   opts:['"Je ne peux pas faire ça avant vendredi."','"Ce n\'est pas possible de traiter ça aujourd\'hui."','"Je peux traiter votre demande dès vendredi."','"Pas de souci, j\'essaierai de m\'en occuper."'],
+   answer:[2], explain:'"Je peux traiter votre demande dès vendredi" est une formulation positive et assertive. Les autres options utilisent des négations ou des formules hésitantes qui affaiblissent le message.'},
+
+  {section:null, q:'Pourquoi éviter la formule "Pas de souci / Pas de problème" ?', type:'single',
+   opts:['Elle est trop familière','Elle utilise une négation et insinue qu\'il pourrait y avoir un problème','Elle est trop longue','Elle est incorrecte grammaticalement'],
+   answer:[1], explain:'Ces formules utilisent la négation et insinuent inconsciemment qu\'un problème pourrait exister. L\'inconscient traite le mot "problème" avant la négation.'},
+
+  {section:null, q:'Être assertif en relation client, c\'est :', type:'single',
+   opts:['Être agressif pour s\'imposer face au client','S\'affirmer de façon claire, précise et assurée','Ne jamais contredire le client','Parler fort pour être entendu'],
+   answer:[1], explain:'L\'assertivité, c\'est s\'affirmer de façon claire et précise (ses pensées, besoins, sentiments et droits) avec assurance — sans passivité ni agressivité.'},
+
+  {section:null, q:'La formule "Je vais essayer" est déconseillée car :', type:'single',
+   opts:['Elle est trop polie','Elle sous-entend une probabilité que le service ne soit pas rendu','Elle est trop longue','Elle n\'est pas assertive mais ça reste acceptable'],
+   answer:[1], explain:'"Je vais essayer" sous-entend que le service pourrait ne pas être rendu. Il vaut mieux une formulation assertive et engageante comme "Je m\'en occupe" ou "Je traite votre demande".'},
+
+  // ── BLOC 5 : Structure de l'appel entrant ──
+  {section:'Structure de l\'appel entrant', sectionBadge:'sb-purple', q:'Dans quel ordre se déroulent les étapes d\'un appel entrant ?', type:'single',
+   opts:['Objet de l\'appel → Prise de contact → Découverte → Réponse → Clôture','Prise de contact → Objet de l\'appel → Découverte → Réponse → Clôture','Prise de contact → Découverte → Objet de l\'appel → Réponse → Clôture','Découverte → Prise de contact → Réponse → Clôture'],
+   answer:[1], explain:'La structure correcte est : Prise de contact → Objet de l\'appel → Découverte de la demande → Réponse → Clôture. Chaque étape prépare la suivante.'},
+
+  {section:null, q:'La phrase de confidentialité doit être dite :', type:'single',
+   opts:['À la fin de l\'appel','Avant de raccrocher si le client la demande','Dès la prise de contact, après la présentation et avant la demande d\'identité','Uniquement si le client pose des questions sensibles'],
+   answer:[2], explain:'La phrase de confidentialité ("Pour des raisons de qualité, notre conversation est susceptible d\'être enregistrée") se dit dès la prise de contact, juste après la présentation et avant de demander l\'identité du client.'},
+];
+
+const answers = {};
+let submitted = false;
+let pdfDownloaded = false;
+
+function build(){
+  const container = document.getElementById('qcm-container');
+  let currentSection = null;
+  let sectionBadge = 'sb-green';
+  let sectionNum = 0;
+
+  questions.forEach((q, i) => {
+    if(q.section && q.section !== currentSection){
+      currentSection = q.section;
+      sectionBadge = q.sectionBadge || 'sb-green';
+      sectionNum++;
+      const sh = document.createElement('div');
+      sh.className = 'section-header';
+      sh.innerHTML = `<div class="section-badge ${sectionBadge}">${sectionNum}</div><div class="section-title">${q.section}</div>`;
+      container.appendChild(sh);
+    }
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'q'+i;
+
+    const isMulti = q.type === 'multi';
+    const optsHTML = q.opts.map((o, j) => `
+      <div class="opt" id="opt-${i}-${j}" onclick="selectOpt(${i},${j})">
+        ${isMulti
+          ? `<div class="multi-check"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" class="check-icon" style="display:none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`
+          : `<div class="opt-radio"><div class="opt-radio-dot" style="display:none"></div></div>`
+        }
+        <span>${o}</span>
+      </div>`).join('');
+
+    card.innerHTML = `
+      <div class="q-num">Question ${i+1}</div>
+      <div class="q-text">${q.q}</div>
+      ${isMulti ? '<div class="multi-hint">Plusieurs réponses possibles</div>' : ''}
+      <div class="options" id="opts-${i}">${optsHTML}</div>
+      <div class="feedback" id="fb-${i}"></div>`;
+    container.appendChild(card);
+  });
+}
+
+function selectOpt(qi, oi){
+  if(submitted) return;
+  const q = questions[qi];
+  if(q.type === 'single'){
+    answers[qi] = [oi];
+    q.opts.forEach((_,j)=>{
+      const el = document.getElementById(`opt-${qi}-${j}`);
+      el.classList.remove('selected');
+      el.querySelector('.opt-radio-dot').style.display='none';
+    });
+    const el = document.getElementById(`opt-${qi}-${oi}`);
+    el.classList.add('selected');
+    el.querySelector('.opt-radio-dot').style.display='block';
+  } else {
+    if(!answers[qi]) answers[qi]=[];
+    const idx = answers[qi].indexOf(oi);
+    if(idx===-1){
+      answers[qi].push(oi);
+      const el = document.getElementById(`opt-${qi}-${oi}`);
+      el.classList.add('selected');
+      el.querySelector('.check-icon').style.display='block';
+    } else {
+      answers[qi].splice(idx,1);
+      const el = document.getElementById(`opt-${qi}-${oi}`);
+      el.classList.remove('selected');
+      el.querySelector('.check-icon').style.display='none';
+    }
+  }
+  document.getElementById('q'+qi).className = 'q-card answered';
+  updateProgress();
+}
+
+function updateProgress(){
+  const answered = Object.keys(answers).filter(k=>answers[k]&&answers[k].length>0).length;
+  const total = questions.length;
+  document.getElementById('prog-fill').style.width = Math.round(answered/total*100)+'%';
+  document.getElementById('prog-count').textContent = answered+' / '+total+' répondues';
+  const btn = document.getElementById('btn-submit');
+  const info = document.getElementById('submit-info');
+  if(answered === total){
+    btn.disabled = false;
+    info.textContent = 'Toutes les questions sont répondues. Vous pouvez valider.';
+    info.style.color = '#2c7a50';
+  } else {
+    btn.disabled = true;
+    info.textContent = `Il reste ${total-answered} question(s) sans réponse.`;
+    info.style.color = '#5a7a6a';
+  }
+}
+
+function submitQCM(){
+  if(submitted) return;
+  submitted = true;
+  document.getElementById('btn-submit').disabled = true;
+  document.getElementById('btn-submit').textContent = 'Questionnaire validé';
+
+  let totalPoints = 0;
+  const maxPoints = 4;
+  const pointsPerQ = 4 / questions.length;
+
+  questions.forEach((q, i) => {
+    const userAns = answers[i] || [];
+    const correct = q.answer;
+    const isCorrect = correct.length === userAns.length && correct.every(a=>userAns.includes(a));
+    const isPartial = q.type==='multi' && userAns.some(a=>correct.includes(a)) && !isCorrect;
+
+    if(isCorrect) totalPoints += pointsPerQ;
+    else if(isPartial) totalPoints += pointsPerQ * 0.5;
+
+    q.opts.forEach((_,j)=>{
+      const el = document.getElementById(`opt-${i}-${j}`);
+      el.classList.remove('selected');
+      if(q.type==='single'){
+        const dot = el.querySelector('.opt-radio-dot');
+        if(dot) dot.style.display='none';
+      } else {
+        const chk = el.querySelector('.check-icon');
+        if(chk) chk.style.display='none';
+      }
+      if(correct.includes(j) && userAns.includes(j)) el.classList.add('correct');
+      else if(!correct.includes(j) && userAns.includes(j)) el.classList.add('wrong');
+      else if(correct.includes(j) && !userAns.includes(j) && !isCorrect) el.classList.add('missed');
+    });
+
+    const fb = document.getElementById('fb-'+i);
+    fb.classList.add('show');
+    if(isCorrect){
+      fb.className='feedback show ok';
+      fb.innerHTML='<strong>✓ Correct !</strong> '+q.explain;
+    } else if(isPartial){
+      fb.className='feedback show partial';
+      fb.innerHTML='<strong>Partiellement correct.</strong> '+q.explain;
+    } else {
+      fb.className='feedback show ko';
+      fb.innerHTML='<strong>✗ Incorrect.</strong> '+q.explain;
+    }
+    document.getElementById('q'+i).classList.add('locked');
+  });
+
+  const score = Math.round(totalPoints*2)/2;
+  const pct = score/maxPoints;
+  const bandClass = pct>=0.75?'excellent':pct>=0.5?'bien':'insuffisant';
+  const mention = pct>=0.75?'Très bon résultat !':pct>=0.5?'Résultat correct — relisez les points en rouge':'Des notions importantes sont à revoir';
+
+  window._qcmScore = score;
+  window._qcmBand = bandClass;
+  window._qcmMention = mention;
+
+  const panel = document.getElementById('result-panel');
+  panel.innerHTML=`
+    <div style="font-size:15px;font-weight:500;color:#2c2c2a;margin-bottom:4px">Résultat du questionnaire</div>
+    <div style="font-size:13px;color:#5a7a6a;margin-bottom:1.25rem">Consultez le détail de vos réponses dans les questions ci-dessus.</div>
+    <div class="score-band ${bandClass}">
+      <div class="score-circle ${bandClass}">${score}/4</div>
+      <div>
+        <div class="score-title">${mention}</div>
+        <div class="score-sub">${score} points sur 4 — ${questions.length} questions</div>
+      </div>
+    </div>
+    <div class="note-important">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="8" cy="8" r="7" stroke="#7a3b8c" stroke-width="1.3"/><path d="M8 7v5" stroke="#7a3b8c" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r="1" fill="#7a3b8c"/></svg>
+      <span><strong style="color:#7a3b8c">Important :</strong> Téléchargez votre bilan et transmettez-le à votre formateur. Ce QCM est noté sur 4 points, en complément de la simulation notée sur 12.</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn-pdf" id="btn-pdf" onclick="downloadBilan()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0"><path d="M3 2h6l3 3v7a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="white" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 2v3h3" stroke="white" stroke-width="1.2" stroke-linejoin="round"/><path d="M4.5 8h5M4.5 10h3" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Télécharger mon bilan
+      </button>
+    </div>`;
+  panel.className='result-panel show';
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function downloadBilan(){
+  const btn = document.getElementById('btn-pdf');
+  btn.disabled = true;
+  btn.textContent = 'Génération…';
+
+  const score = window._qcmScore;
+  const bandClass = window._qcmBand;
+  const mention = window._qcmMention;
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('fr-FR')+' à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+
+  const scoreBg = bandClass==='excellent'?'#e8f4ee':bandClass==='bien'?'#fff8e0':'#fde8e8';
+  const scoreBorder = bandClass==='excellent'?'#b8d8c8':bandClass==='bien'?'#e8d898':'#f5b8b8';
+  const scoreCircle = bandClass==='excellent'?'#4a9a72':bandClass==='bien'?'#e6a817':'#d9534f';
+
+  let questionsHTML = '';
+  questions.forEach((q,i)=>{
+    const userAns = answers[i]||[];
+    const correct = q.answer;
+    const isCorrect = correct.length===userAns.length&&correct.every(a=>userAns.includes(a));
+    const isPartial = q.type==='multi'&&userAns.some(a=>correct.includes(a))&&!isCorrect;
+    const statusBg = isCorrect?'#e8f4ee':isPartial?'#fff8e0':'#fde8e8';
+    const statusBorder = isCorrect?'#b8d8c8':isPartial?'#e8d898':'#f5b8b8';
+    const statusIcon = isCorrect?'✓':isPartial?'~':'✗';
+    const statusColor = isCorrect?'#2c7a50':isPartial?'#7a5a00':'#8b1a1a';
+
+    const optsHTML = q.opts.map((o,j)=>{
+      let bg='transparent', color='#2c2c2a', prefix='○';
+      if(correct.includes(j)&&userAns.includes(j)){bg='#e8f4ee';color='#2c7a50';prefix='✓';}
+      else if(!correct.includes(j)&&userAns.includes(j)){bg='#fde8e8';color='#8b1a1a';prefix='✗';}
+      else if(correct.includes(j)&&!userAns.includes(j)&&!isCorrect){bg='#fff8e0';color='#7a5a00';prefix='→';}
+      return `<div style="padding:5px 8px;border-radius:6px;background:${bg};color:${color};font-size:11px;margin-bottom:3px">${prefix} ${o}</div>`;
+    }).join('');
+
+    questionsHTML+=`
+    <div style="border:1px solid #e0ede8;border-radius:8px;padding:10px 14px;margin-bottom:10px;background:white">
+      <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px">
+        <div style="width:20px;height:20px;border-radius:50%;background:${statusBg};border:1px solid ${statusBorder};color:${statusColor};font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">${statusIcon}</div>
+        <div style="font-size:12px;font-weight:600;color:#1a1a1a;line-height:1.5">${i+1}. ${q.q}${q.type==='multi'?' <em style="font-weight:400;color:#888">(plusieurs réponses)</em>':''}</div>
+      </div>
+      <div style="margin-bottom:8px">${optsHTML}</div>
+      <div style="font-size:11px;color:${statusColor};background:${statusBg};border-radius:6px;padding:6px 10px;line-height:1.5">${q.explain}</div>
+    </div>`;
+  });
+
+  const html=`<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>QCM GRC Jour n°1 — Bilan</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:white;font-size:12px}
+.header{background:#2c7a50;color:white;padding:16px 24px 12px}.purple-bar{height:4px;background:#7a3b8c}
+.body{padding:20px 24px}.section-title{font-size:13px;font-weight:700;color:#7a3b8c;margin:20px 0 10px;padding-bottom:5px;border-bottom:1px solid #e0d8f0}
+.footer{margin-top:20px;padding-top:10px;border-top:1px solid #ddd;font-size:9px;color:#999;display:flex;justify-content:space-between}
+.no-print{text-align:center;margin-bottom:16px}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.no-print{display:none}}</style>
+</head><body>
+<div class="header"><div style="font-size:16px;font-weight:700;margin-bottom:4px">QCM — GRC Jour n°1</div>
+<div style="font-size:10px;opacity:.85">TMK Performances · GRC Jour n°1 · ${dateStr}</div></div>
+<div class="purple-bar"></div>
+<div class="body">
+<div class="no-print">
+  <p style="font-size:12px;color:#555;margin-bottom:10px">Ouvrez ce fichier dans votre navigateur puis faites <strong>Ctrl+P</strong> → <strong>Enregistrer en PDF</strong>.</p>
+  <button onclick="window.print()" style="background:#2c7a50;color:white;border:none;border-radius:8px;padding:9px 24px;font-size:13px;font-weight:600;cursor:pointer">Imprimer / Enregistrer en PDF</button>
+</div>
+<div class="section-title">Résultat</div>
+<div style="background:${scoreBg};border:1px solid ${scoreBorder};border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:16px;margin-bottom:16px">
+  <div style="width:50px;height:50px;border-radius:50%;background:${scoreCircle};color:white;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">${score}/4</div>
+  <div><div style="font-size:14px;font-weight:600;color:#1a1a1a">${mention}</div><div style="font-size:11px;color:#555;margin-top:3px">${score} points sur 4 — ${questions.length} questions</div></div>
+</div>
+<div class="section-title">Détail question par question</div>
+${questionsHTML}
+<div class="footer"><span>TMK Performances — QCM GRC Jour n°1</span><span>Document généré le ${dateStr}</span></div>
+</div></body></html>`;
+
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='bilan_qcm_grc_jour1.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+
+  pdfDownloaded = true;
+  btn.disabled = true;
+  btn.innerHTML='<svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0"><path d="M2 6.5l3 3 6-6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Bilan téléchargé';
+  btn.style.background='#5a7a6a';
+  btn.style.cursor='default';
+}
+
+build();
+updateProgress();
+</script>
+</body>
+</html>
